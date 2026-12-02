@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HJSサムネイルプロバイダ - 🔴🍕のホームページ</title>
+	<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+	<main>
+		<div class="text"><h1>FCP/SMN HJS サムネイルプロバイダ</h1>
+		FlashCard / SuperMate で作成した .hjs .hj6 レイアウトファイルのサムネイルを表示する Windows Explorer 用のシェル拡張です。
+		.hjs .hj6 ファイルが中に持っている LEAD CMP 画像を LEADTOOLS でデコードしてサムネイルとして表示します。
+		純度100%のCodex製☆
+		
+		<img src="./hjs-thumbnail-provider-screenshot-01.webp" alt="スクリーンショット">
+				
+		<img src="./hjs-thumbnail-provider-screenshot-02.webp" alt="スクリーンショット">
+		
+		
+		<h2>動作環境</h2>
+		<ul>
+			<li>Windows Vista Service Pack 2 以降</li>
+			<li>.NET Framework 4.6 以降</li>
+			<li>32bit版LEADTOOLS 12.1 ランタイム一式</li>
+		</ul>
+		LEADTOOLSランタイムは System32 内に以下のDLLが必要です。（64bit版WindowsではSysWOW64）
+		<ul>
+			<li>Ltfil12n.dll</li>
+			<li>Lfcmp12n.dll</li>
+			<li>Lfbmp12n.dll</li>
+			<li>Lfkrn12n.dll</li>
+			<li>Ltimg12n.dll</li>
+		</ul>
+		
+		<h2>ダウンロード</h2>
+		<a href="./HjsThumbnailProvider-1.0.10-preview13.zip" download>HjsThumbnailProvider-1.0.10-preview13.zip</a> (666 KB)
+		
+		
+		<h2>使い方</h2>
+		インストールはダウンロードしたZIPを展開して <code class=cmd>Install.cmd</code> を実行するだけ☆
+		<ul>
+			<li>ユーザーフォルダの %LOCALAPPDATA%\SMNCompat\HjsThumbnailProvider\ にインストールされます</li>
+			<li>layout details をインストールすると Explorer の詳細ペインにシート名と寸法も表示されるようになります</li>
+			<li>layout details をインストールするには管理者権限が必要です。インストールするには途中の質問で <code class=cmd>y</code> と答えてください</li>
+			<li>アンインストールは <code class=cmd>Uninstall.cmd</code> を実行してください</li>
+		</ul>
+		その他の仕様は REDISTRIBUTABLE-README-ja.txt をご覧ください。
+		
+		
+		<h2>ソース</h2>
+		🚧Githubで公開準備中
+		
+		</div>
+		<hr>
+		<br>
+		<a href="../../">トップページへ</a>
+	</main>
+</body>
+</html>

@@ -2,11 +2,71 @@
 <html lang="ja">
 <head>
 	<meta charset="UTF-8">
-	<title>レッドピザのホームページ<</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>トップ - 🔴🍕のホームページ</title>
+	<link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
-	<h1>ようこそ！（試験運用中）</h1>
-	My first web page!!!
-	<marquee>★☆★ ようこそ ★☆★</marquee>
+	<main>
+		<div class="text"><h1>ようこそ！（試験運用中）</h1>
+		Welcome to my first web page!!!
+		Powered by GitHub Pages.
+		
+		<marquee scrollamount="8">★☆★ ようこそ🔴🍕 ★☆★</marquee>
+
+		<div id="updates" class="updates" role="region" tabindex="0" aria-label="更新履歴">
+			<a href="./updates.txt">更新履歴を開く</a>
+		</div>
+		<hr>
+		<h2>★Serious Engineのお部屋 <img src="./assets/images/serious-sam-serious-ezgif.com-optimize.gif" alt=""></h2>
+		<ul class="room-links">
+			<li><a href="./projects/serious-sam-2-jp-mod/">Serious Sam 2 日本語化</a>（Steam版 v2.224に対応）</li>
+			<li><a href="./projects/serious-sam-hud-shaker/">Serious Sam Classic HUD Shaker Test</a></li>
+		</ul>
+		
+		<h2>★Source Engineのお部屋（🚧工事中） <img src="./assets/images/preview-ezgif.com-crop.gif" width="64" alt=""></h2>
+		<ul class="room-links">
+			<li>リンク予定1</li>
+		</ul>
+		
+		<h2>★Creation Engineのお部屋（🚧工事中）</h2>
+		<ul class="room-links">
+			<li>リンク予定1</li>
+		</ul>
+		
+		<h2>★地球防衛軍のお部屋 <img src="./assets/images/edfweapon.webp" height="64" alt=""></h2>
+		<ul class="room-links">
+			<li><a href="https://redpizza.github.io/edfweaponlist/4-1/" target="_blank" rel="noopener">地球防衛軍の武器チェックリスト</a></li>
+			<li><a href="./projects/edfia-60fps/">PC版 EDF:IAの60FPSパッチ</a>（あとジェットのエネルギー消費修正・レーダーの敵常時表示）</li>
+			<li><a href="./projects/edfia-jp-mod/">PC版 EDF:IAの日本語化</a>（Xbox360版のデータが必要です）</li>
+		</ul>
+		
+		<h2>★Microsoft Windowsのお部屋 <img src="./assets/images/drums-windows-98.gif" width="32" alt=""></h2>
+		<ul class="room-links">
+			<li><a href="./projects/hjs-thumbnail-provider/">FCP/SMN HJS サムネイルプロバイダ</a>（Explorer で .hjs と .hj6 のサムネイルを表示）</li>
+			<li><a href="./projects/power-requests-gui/">Power Requests GUI</a>（powercfg /requestsoverride を操作するGUI）</li>
+		</ul>
+		</div>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+	</main>
+
+	<script>
+		fetch("./updates.txt")
+			.then(async response => {
+				if (response.ok) {
+					const text = await response.text();
+					const [heading, ...entries] = text.trimEnd().split(/\r?\n/);
+					entries.sort((a, b) => b.slice(0, 10).localeCompare(a.slice(0, 10)));
+					document.getElementById("updates").textContent = [heading, ...entries].join("\n");
+				}
+			})
+			.catch(() => {
+				// 読み込めないときは更新履歴へのリンクを残す。
+			});
+	</script>
 </body>
 </html>

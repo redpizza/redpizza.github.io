@@ -1,0 +1,113 @@
+/* 全体の設定 */
+body {font-family: "MS PGothic", "Osaka", sans-serif;}
+
+main {
+	max-width: 1000px;
+	padding: 0 6px;
+}
+
+a:link {color: var(--link-color, #00f);}
+a:visited {color: #800080;}
+a:hover {color: #f00;}
+
+
+/* トップページ用 */
+h2 img {
+	vertical-align: text-bottom;
+}
+
+.updates {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 400px;
+	height: 120px;
+	overflow-y: auto;
+	border: 1px solid #888;
+	padding: 3px;
+	white-space: pre-line;
+}
+
+.room-links {
+	list-style: none;
+	padding-inline-start: 1.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	marquee {
+		display: none;
+	}
+}
+
+/* 各ページ用 */
+
+main img, main video {
+    max-width: 80%;
+    height: auto;
+}
+main iframe {
+    width: 80%;
+    max-width: 800px;
+    height: auto;
+}
+
+.text {
+    white-space: pre-line;
+}
+
+.text h1, .text h2, .text h3, .text h4, .text h5, .text h6 {
+	display: inline-block;
+	margin-top: 0;
+    margin-bottom: 0.25em;
+}
+
+ul {
+	list-style: square;
+	margin-top: 0;
+    margin-bottom: 0;
+    white-space: normal;
+}
+.text li{
+    white-space: pre-line;
+    margin: 2px 0;
+}
+
+
+/* 各種タグ用の装飾 */
+
+code {
+	font-family: "Consolas", "Lucida Console", monospace;
+	font-size: inherit;
+	white-space: pre-wrap;
+	padding: 0 0.25em;
+	border-radius: 4px;
+}
+code.cmd {
+	background-color: #0C0C0C;
+    color: #CCCCCC;
+}
+code.powershell {
+	background-color: #012456;
+	color: #EEEDF0;
+}
+
+blockquote {
+    background-color: #eeeeee;
+    border-left: 4px solid #999999;
+    padding: 5px 10px;
+    margin: 5px 0;
+    color: #555555;
+}
+
+/* テーブル */
+table {
+    border-collapse: collapse;
+    margin: 5px 0;
+}
+th, td {
+    border: 1px solid #888888;
+    padding: 3px;
+}
+th {background-color: #dddddd;}
+td {background-color: #ffffff;}
+
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUD Shaker Test</title>
+
+  <link rel="stylesheet" href="./hud-shaker.css">
+</head>
+
+<body>
+  <main>
+    <h1>Serious Sam Classic HUD Shaker</h1>
+
+    <p class="description">
+      Serious Sam Classic の HUD.cpp にある
+      AddShaker() を参考にした振動デモです。
+    </p>
+
+
+    <!-- ========================================
+         HUD
+         ======================================== -->
+
+    <div class="hud">
+
+      <!-- 揺れる武器アイコン -->
+      <div id="weaponBox" class="icon-box weapon-box">
+        <img
+          class="stretched-icon"
+          src="WTommygun.png"
+          alt="Weapon">
+      </div>
+
+      <!-- 弾数 -->
+      <div
+        id="ammoNumber"
+        class="ammo-number"
+        aria-live="polite">
+        500
+      </div>
+
+      <!-- 揺れない弾アイコン -->
+      <div class="icon-box">
+        <img
+          class="stretched-icon"
+          src="AmBullets.png"
+          alt="Ammo">
+      </div>
+
+    </div>
+
+    <!-- ========================================
+         発射
+         ======================================== -->
+
+    <div class="fire-area">
+      <button id="fireButton" type="button">
+        押しっぱなしで撃つ
+      </button>
+    </div>
+
+    <!-- ========================================
+         調整
+         ======================================== -->
+
+    <div class="controls">
+
+      <div class="control">
+        <label for="shakeAmount">振動幅</label>
+        <input
+          id="shakeAmount"
+          type="range"
+          min="0"
+          max="40"
+          step="0.5"
+          value="20">
+        <span id="shakeAmountValue" class="control-value">20.0 px</span>
+      </div>
+
+      <div class="control">
+        <label for="fireInterval">発射間隔</label>
+        <input
+          id="fireInterval"
+          type="range"
+          min="20"
+          max="500"
+          step="10"
+          value="100">
+        <span id="fireIntervalValue" class="control-value">100 ms</span>
+      </div>
+
+      <div class="control">
+        <label for="shakeTime">減衰時間</label>
+        <input
+          id="shakeTime"
+          type="range"
+          min="100"
+          max="4000"
+          step="100"
+          value="2000">
+        <span id="shakeTimeValue" class="control-value">2.0 s</span>
+      </div>
+      <br>
+      <a href="../../">トップページへ</a>
+    </div>
+
+  </main>
+
+  <script src="./hud-shaker.js"></script>
+</body>
+</html>

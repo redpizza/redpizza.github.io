@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EDF:IA 60FPS化 - 🔴🍕のホームページ</title>
+	<link rel="stylesheet" href="../../assets/css/style.css">
+	<style>
+		body {
+			color: white;	background-color: #2C464A;
+			--link-color: #EC491E;
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<div class="text"><h1>PC版 Earth Defense Force: Insect Armageddon 60FPS化</h1>
+		<a href="https://store.steampowered.com/app/23530/" target="_blank" rel="noopener">EDF:IA</a> を正しいやり方で60FPS化します
+		純度100%のCodex製☆
+		従来の方法だけではジェットアーマーの飛行時のエネルギーが2倍消費されるようになってしまい、半分しか飛べませんでしたが、
+		消費エネルギーも半分にすることで30FPS時と同じ量飛べるようになりました
+		
+		<video src="edfia-60fps-comparison.mp4" controls>ここにサンプル動画が表示されるはずでしたが、あいにくお使いのブラウザは動画再生に対応していません。</video>
+		
+		対話形式のPowershellスクリプトも作ったので、バイナリエディタも要りません☆
+		
+		
+		<h2>ダウンロード</h2>
+		<a href="EDF-IA-Interactive-Patcher.ps1" download>EDF-IA-Interactive-Patcher.ps1</a> (5.26 KB)
+		
+		
+		<h2>使い方</h2>
+		<ul>
+			<li>EDF:IA のゲームファイルに何らかの細工を施している場合、整合性チェックとかで元に戻してください</li>
+			<li>PowerShellで <code class=powershell>./EDF-IA-Interactive-Patcher.ps1</code> で実行します</li>
+			<li>EDF:IA のインストール先の入力を求められます パスを入れて Enter キーを押してください</li>
+			<li>60FPS化、ジェットアーマーのエネルギー消費半減、レーダーの敵常時表示、それぞれを適用するか聞かれます
+			適用するならそのまま Enter キーです</li>
+		</ul>
+		
+		<h2>仕組み</h2>
+		<blockquote>Vicious Engineの .cfg と .gam にはLZF圧縮されたデータが入っています。以下では、バイナリエディタで開いたときのファイルオフセットと、エンジンが読み込む展開後のオフセットを区別しています。3つとも圧縮済みファイルをそのまま上書きできるパッチです。
+			<a href="https://wiki.xentax.spektr.name/index.php/Vicious_Engine_Archive" target="_blank" rel="noopener">Vicious Engineの圧縮形式</a>
+
+			<h3>約60 FPS化</h3>
+			Configurations\0000000100000001.cfg のファイルオフセット 0xF7 で 04 20 00 40 を 73 40 07 21 に変えます。
+			展開後に変わるのは 0x1A8 の32ビット整数だけで、値は 0 から 1 になります。
+			EDF-IA.exe は、0 で約33.367ミリ秒（29.97 Hz）、1 で約16.683ミリ秒（59.94 Hz）の更新間隔を選びます。
+			
+			<h3>Jetの飛行とホバリングの燃費補正</h3>
+			Games\0000000100000001.gam のファイルオフセット 0x01213C97 にある8バイトのうち、値が変わるのは3バイトです。展開後は MGR_Energy_Jet の2つの32ビット浮動小数点数が変わります。
+			<table>
+			<tr>
+				<th>Jetの動作</th>
+				<th>展開後のオフセット</th>
+				<th>1回の更新で減るEnergy</th>
+			</tr>
+			<tr>
+				<td>飛行（AbilityCost0）</td>
+				<td>0x01F85050</td>
+				<td>0.006 → 0.003</td>
+			</tr>
+			<tr>
+				<td>ホバリング（AbilityCost1）</td>
+				<td>0x01F85054</td>
+				<td>0.003 → 0.0015</td>
+			</tr>
+			</table>UseJetEnergyPerFrame が、飛行中やホバリング中にこの固定値を毎回使います。
+			約60 FPSでは約30 FPSの倍の頻度で消費するので、1回ぶんを半分にすると1秒あたりの消費量が元の水準に戻ります。
+			展開後の差分はこの2つの値に収まっています。
+			
+			<h3>ミニマップの敵表示</h3>
+			同じ .gam のファイルオフセット 0x00433BB5 で F6 1D 2B を FD 1D 2F に置き換えます。実際に変わるのは両端の2バイトです。
+			これはLZFが展開時に前のデータをコピーする位置を変える編集です。
+
+			展開後の 0x0097CC88 から始まる描画設定への参照が、通常の敵マーカーと同じ参照になります。
+			HUDがスキャン表示用の敵マーカー（UI_RadarBlip_TeamB_sweep）を選んだときにも、通常表示と同じ描画設定を使わせるのが狙いです。
+			対象はHUDの敵マーカーの描画です。ゲーム本体の展開処理で参照の変更を確認済みで、コンソール版との一致は未確認です。
+			
+			PC版の .gam では、Tacticalのレーダーが稼働すると _sweep なしの通常マーカーに切り替わる。
+			・レーダー稼働中 → UI_RadarBlip_TeamB
+			・稼働中のレーダーがゼロ → UI_RadarBlip_TeamB_sweep
+			HUDは稼働数を数えていて、最初の1基が有効になったときと、最後の1基が無効になったときに切り替える。
+			今回のパッチが書き換えるのは、レーダーがないときに使う _sweep 側の描画素材。
+		</blockquote>
+		<ul>
+			<li>ホバリングって何？そんなのあるの？ってCodexに聞いたところ、ジェットアーマーはLT半押しでホバリングできるそうです 知らなかったね！</li>
+			<li>キーマウ操作の右クリックには半押しが無いため、ホバリングできません</li>
+			<li>オンラインとかで30FPSの人といっしょに遊んだ場合に何が起こるか、あるいは何も起きないかは未検証です</li>
+		</ul>
+		</div>
+		<hr>
+		<br>
+		<a href="../../">トップページへ</a>
+	</main>
+</body>
+</html>
