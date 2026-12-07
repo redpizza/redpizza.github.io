@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>EDF:IA 日本語化 - 🔴🍕のホームページ</title>
 	<link rel="stylesheet" href="../../assets/css/style.css">
+	<script src="../../assets/js/download-size.js" defer></script>
 	<style>
 		body {
 			color: white;	background-color: #2C464A;
@@ -26,7 +27,7 @@
 		    display: inline-block;
 			">よし守ろう!!</span>
 		
-		Xbox360版のデータを使って <a href="https://store.steampowered.com/app/23530/" target="_blank" rel="noopener">EDF:IA</a> を日本語化します
+		Xbox360版・PS3版のデータを使って <a href="https://store.steampowered.com/app/23530/" target="_blank" rel="noopener">EDF:IA</a> を日本語化します
 		吹き替え音声も変換してPC版で聞けるようになりますよ！
 		純度100%のCodex製☆
 		
@@ -40,16 +41,19 @@
 		
 		
 		<h2>ダウンロード</h2>
-		<a href="EDF-IA-Japanese-Tools-v0.2.zip" download>EDF-IA-Japanese-Tools-v0.2.zip</a> (23.9 KB)
+		<a href="EDF-IA-Japanese-Tools-v0.3.zip" download>EDF-IA-Japanese-Tools-v0.3.zip</a>
 		
 		
 		<h2>必要なもの</h2>
 		<ul>
 			<li>Windows版の <a href="https://store.steampowered.com/app/23530/" target="_blank" rel="noopener">Steam 版 EDF: Insect Armageddon</a>（検証対象はビルド 3623）</li>
-			<li>展開済みの Xbox 360 版 EDF: Insect Armageddon 日本語版ゲームデータ</li>
+			<li>展開済みの Xbox 360 版 または Playstation 3 版 EDF: Insect Armageddon 日本語版ゲームデータ</li>
 				<ul>
-				<li>展開には <a href="https://github.com/Mordaur/Velocity-Next" target="_blank" rel="noopener">Velocity-Next</a> を使うのが良いと思います 展開したらこんな感じになります</li>
+				<li>360版の展開には <a href="https://github.com/Mordaur/Velocity-Next" target="_blank" rel="noopener">Velocity-Next</a> を使うのが良いと思います（ダメだったら他のツールを試してみてください）
+				展開したらこんな感じになります</li>
 				<img src="./edfia-jp-xex-folder.webp" alt="スクリーンショット" width=60%>
+				<li>PS3版の展開は <a href="https://github.com/13xforever/ps3-disc-dumper" target="_blank" rel="noopener">PS3 Disc Dumper</a> が簡単です 展開したらこんな感じになります</li>
+				<img src="./edfia-jp-ps3-folder.webp" alt="スクリーンショット" width=60%>
 				</ul>
 				
 			<li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3.10 以降</a></li>
@@ -62,8 +66,8 @@
 			<li>変換した日本語音声を置くため、作業フォルダのあるドライブに1GB程度の空きが必要です</li>
 			<li><code class=cmd>Start-Japanese.cmd</code> を実行します</li>
 			<li>Enter キーを押して指示に従っていけばおおむねOKです</li>
-			<li>PC版のパス、展開済みの360版のパス、日本語音声も入れるかどうか、ffmpeg.exeの場所、変換したものをどこに置くか が聞かれます
-			<img src="./edfia-jp-prompt.webp" alt="スクリーンショット"></li>
+			<li>PC版のパス、展開済みの360(PS3)版のパス、日本語音声も入れるかどうか、ffmpeg.exeの場所、変換したものをどこに置くか が聞かれます</li>
+			<img src="./edfia-jp-prompt.webp" alt="スクリーンショット">
 		</ul>
 		
 		<h2>備考</h2>
@@ -71,7 +75,6 @@
 			<li>技術的解説についてはREADMEにあります</li>
 			<li>PC版固有の文字列（VIDEO設定とか）は翻訳されてません</li>
 			<li>DLC武器とかは翻訳が漏れてるかも、持ってないので未確認</li>
-			<li>PS3版は持ってないので未サポートです</li>
 		</ul>
 		</div>
 		<hr>
